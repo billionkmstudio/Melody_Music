@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>悅音坊 Melody House - 聽見生活的樂章</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --mint: #e8f5e9;
+            --sakura: #fce4ec;
+            --warm-gold: #b59b7c;
+            --text-gray: #546e7a;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            color: var(--text-gray);
+            background: linear-gradient(135deg, var(--mint) 0%, var(--sakura) 100%);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* --- 背景音樂控制 --- */
+        .audio-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 12px 25px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            border: 2px solid var(--warm-gold);
+            transition: all 0.3s ease;
+        }
+        
+        .audio-control:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(181, 155, 124, 0.3);
+            background: rgba(255, 255, 255, 1);
+        }
+        
+        .audio-control:active {
+            transform: scale(0.98);
+        }
+        
+        #music-status {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-gray);
+        }
+
+        /* --- Hero Section --- */
+        header {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .logo-area h1 {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 4.5rem;
+            color: var(--warm-gold);
+            letter-spacing: 12px;
+            margin-bottom: 10px;
+            filter: drop-shadow(2px 2px 0px white);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            letter-spacing: 5px;
+            color: #88a4a4;
+            margin-bottom: 40px;
+        }
+
+        .experience-tag {
+            background: var(--white);
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            color: var(--warm-gold);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            display: inline-block;
+        }
+
+        /* --- 飄動音符 --- */
+        .note {
+            position: absolute;
+            font-size: 2rem;
+            color: var(--warm-gold);
+            opacity: 0.3;
+            user-select: none;
+            pointer-events: none;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-50px) rotate(20deg); }
+        }
+
+        /* --- 內容區塊 --- */
+        .container {
+            max-width: 1000px;
+            margin: -50px auto 100px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 60px;
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        h2 {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--warm-gold);
+            border-bottom: 2px solid var(--sakura);
+            display: inline-block;
+        }
+
+        ul { list-style: none; }
+        li {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+        li::before {
+            content: '♪';
+            margin-right: 15px;
+            color: var(--warm-gold);
+        }
+
+        /* --- WhatsApp 按鈕 --- */
+        .cta-area {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(45deg, #81c784, #a5d6a7);
+            color: white;
+            text-decoration: none;
+            padding: 20px 60px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(129, 199, 132, 0.3);
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(129, 199, 132, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            background: rgba(255,255,255,0.5);
+        }
+
+        @media (max-width: 768px) {
+            .section-grid { grid-template-columns: 1fr; }
+            .logo-area h1 { font-size: 2.5rem; }
+            .container { padding: 30px; margin: 0 20px 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="audio-control" onclick="toggleMusic()">
+        <span id="music-icon">🎵</span>
+        <span id="music-status">播放背景音樂</span>
+        <audio id="bg-music" loop preload="auto">
+            <!-- 請將您的音樂文件命名為 background-music.mp3 並放在與此HTML同一資料夾中 -->
+            <source src="background-music.mp3" type="audio/mpeg">
+            <!-- 如果您有備用音樂，可以添加第二個音源 -->
+            <!-- <source src="backup-music.mp3" type="audio/mpeg"> -->
+        </audio>
+    </div>
+
+    <header>
+        <div class="note" style="top:20%; left:10%;">♫</div>
+        <div class="note" style="top:40%; right:15%; animation-delay: 2s;">♬</div>
+        <div class="note" style="bottom:20%; left:20%; animation-delay: 4s;">♩</div>
+        
+        <div class="logo-area">
+            <h1>悅音坊</h1>
+            <div class="subtitle">MELODY HOUSE</div>
+            <div class="experience-tag">18 年鋼琴教學精粹</div>
+        </div>
+        <p style="margin-top: 30px; font-size: 1.2rem; color: #78909c;">
+            學生由 4 歲至 60 歲 • 讓音樂成為最好的陪伴
+        </p>
+    </header>
+
+    <div class="container">
+        <div class="section-grid">
+            <div class="info-card">
+                <h2>導師資歷</h2>
+                <ul>
+                    <li><strong>ABRSM</strong> 鋼琴 8 級</li>
+                    <li><strong>ABRSM</strong> 大提琴 8 級</li>
+                    <li><strong>ABRSM</strong> 樂理 8 級</li>
+                    <li><strong>High Diploma</strong> in Music</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h2>教學特色</h2>
+                <ul>
+                    <li>零基礎成人友善</li>
+                    <li>彈性上堂時間</li>
+                    <li>一對一專業指導</li>
+                    <li>可選流行曲 / 興趣樂曲</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cta-area">
+            <p style="margin-bottom: 20px;">想了解更多？歡迎聯絡 Tracy 老師</p>
+            <a href="https://wa.me/85290109580" class="whatsapp-btn" target="_blank">
+                WhatsApp 查詢預約
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>📍 觀塘怡生工業大廈 (地鐵站步行 5 分鐘)</p>
+        <p>🕐 營業時間：10:00 - 22:00</p>
+        <p style="margin-top: 20px; font-size: 0.8rem; opacity: 0.6;">© 2026 悅音坊 Melody House</p>
+    </footer>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        const icon = document.getElementById('music-icon');
+        const status = document.getElementById('music-status');
+        
+        // 設定音量
+        music.volume = 0.3;
+        
+        // 錯誤處理
+        music.addEventListener('error', function(e) {
+            console.error('音樂載入失敗:', e);
+            status.innerHTML = '請添加音樂文件';
+            icon.innerHTML = '🎵';
+        });
+        
+        // 載入完成
+        music.addEventListener('canplay', function() {
+            console.log('音樂已就緒');
+        });
+        
+        function toggleMusic() {
+            if (music.paused) {
+                music.play().then(() => {
+                    icon.innerHTML = '⏸️';
+                    status.innerHTML = '音樂播放中';
+                }).catch(err => {
+                    console.error('播放失敗:', err);
+                    status.innerHTML = '請添加音樂文件';
+                    // 不顯示彈窗，改為在按鈕上顯示提示
+                });
+            } else {
+                music.pause();
+                icon.innerHTML = '🎵';
+                status.innerHTML = '播放背景音樂';
+            }
+        }
+        
+        // 頁面載入時自動播放（某些瀏覽器可能會阻擋）
+        window.addEventListener('load', function() {
+            // 不自動播放，等待用戶點擊
+            console.log('頁面已載入，點擊右上角按鈕播放音樂');
+        });
+    </script>
+</body>
+</html>
+
